@@ -1,12 +1,10 @@
 # tiktok-to-youtube
 
+I'm on TikTok a lot, like too much sometimes but we all have our vices lol. Sometimes I find vids I want to share with my friends and family but some of them refuse to use TikTok! I end up downloading the vids and then sending them as a text or whatsapp message. This little tool app, removes all that - everyone has YouTube!
+
 **Self-hosted web queue (local machine or VPS) that turns TikTok video links into YouTube Shorts**: paste a TikTok URL from your desktop or phone, download and convert it to MP4 with bundled FFmpeg, preserve captions and creator credit, and upload automatically via the YouTube Data API v3.
 
 ![tiktok-to-youtube preview](./assets/screenshot.png)
-
-## Personal Background
-
-I'm on TikTok a lot, like too much sometimes but we all have our vices lol Sometimes I find vids I want to share with my friends or family but some of them do NOT use TikTok! I end up downloading the vids and then sending them as a text or whatsapp message. This little tool app, removes all that - everyone has YouTube!
 
 ## Background
 
