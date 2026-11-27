@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>TikTok to YouTube</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/app.js" defer="defer"></script>
+</head>
+<body>
+    <main>
+        <header class="page-header">
+            <h1>TikTok <span class="connector" aria-hidden="true">→</span> YouTube</h1>
+            <p>Send a link. Keep the credit. Publish a Short.</p>
+        </header>
+        <section class="submission" aria-labelledby="submit-heading">
+            <h2 id="submit-heading">Send a video</h2>
+            <form id="submit-form">
+                <label for="url">TikTok video URL</label>
+                <div class="input-row">
+                    <input id="url" name="url" type="url" inputmode="url" autocomplete="off" placeholder="https://www.tiktok.com/@creator/video/…" required="required" aria-describedby="url-help feedback" />
+                    <button id="submit-button" type="submit">Send to YouTube</button>
+                </div>
+                <p id="url-help" class="help">Uploads automatically as public · Not made for kids</p>
+            </form>
+            <p id="feedback" role="status" aria-live="polite"></p>
+        </section>
+        <section class="history" aria-labelledby="history-heading">
+            <div class="history-heading"><h2 id="history-heading">Your submissions</h2><span id="count"></span></div>
+            <p id="connection" class="notice" role="status">Connecting to your local queue…</p>
+            <div id="history-list"></div>
+            <p id="empty" class="empty" hidden="hidden">No videos yet.<br /><span>Send your first TikTok link above. Its YouTube link will appear here.</span></p>
+        </section>
+        <footer>Only submit videos you own or have permission to republish. Music rights do not automatically transfer to YouTube. Square or vertical videos, up to 3 minutes; YouTube determines Shorts eligibility.</footer>
+    </main>
+</body>
+</html>

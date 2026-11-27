@@ -1,0 +1,24 @@
+# Local runtime data, credentials, OAuth tokens, SQLite queue, and video downloads
+data/
+
+# Python virtual environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+
+# Agent / local tool artifacts
+.backups/
+**/.backups/
+.screenshots/
+**/.screenshots/
+.impeccable/
+PRODUCT.md
+.htaccess
+
+# OS and log files
+.DS_Store
+Thumbs.db
+*.log
