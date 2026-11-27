@@ -4,6 +4,10 @@
 
 ![tiktok-to-youtube preview](./assets/screenshot.png)
 
+## Personal Background
+
+I'm on TikTok a lot, like too much sometimes but we all have our vices lol Sometimes I find vids I want to share with my friends or family but some of them do NOT use TikTok! I end up downloading the vids and then sending them as a text or whatsapp message. This little tool app, removes all that - everyone has YouTube!
+
 ## Background
 
 Cross-posting your own short-form videos from TikTok to YouTube manually gets tedious fast, especially from a phone:
@@ -20,16 +24,16 @@ Cross-posting your own short-form videos from TikTok to YouTube manually gets te
 
 ## Features
 
-| Feature | Details |
-| :--- | :--- |
-| Persistent SQLite queue | Stores submissions in `data/history.sqlite3` (`jobs` table), resumes interrupted downloads/conversions on restart, and flags interrupted uploads as `check_required` instead of double-posting. |
-| Shorts eligibility checks | Validates TikTok video links (`normalize_url`, `resolve_url`) and rejects landscape clips or videos over 3 minutes before download (`short_filter`) and again after FFmpeg conversion. |
-| Metadata and credit preservation | Carries the available title (<= 100 chars), caption, creator name and `@handle`, TikTok profile URL, original video URL, up to 15 caption hashtags, and `#Shorts` within YouTube's byte limits without fabricating missing fields. |
-| Bundled MP4 conversion | Downloads with `yt-dlp` and encodes H.264 (`yuv420p`, even dimensions, `setsar=1`) + AAC with `+faststart` using `imageio-ffmpeg` (no separate system FFmpeg install required). |
-| Resumable YouTube uploads | Uploads in 8 MB chunks via YouTube Data API v3 (`youtube.upload` scope only), applies `visibility` and `made_for_kids` from `data/settings.json`, and records the actual privacy status returned by YouTube. |
-| Cross-platform and VPS ready | Runs on Windows, macOS, and Linux (`msvcrt` / `fcntl` worker lock on `data/worker.lock`), supports `HOST`, `PORT`, and `DATA_DIR` overrides, SSH-tunneled headless OAuth (`--no-browser --oauth-port`), optional `data/cookies.txt`, and optional outbound `proxy`. |
-| Private web security | Loopback-only default binding (`127.0.0.1`), fragment-key login (`/api/session`), strict `Host`, `Origin`, and `X-Requested-With` checks (`protect`), `no-store` caching, and a strict Content Security Policy. |
-| Optional disk cleanup | Retains downloaded and converted MP4 files in `data/videos/<id>/` by default, or deletes each job folder after a confirmed upload when `delete_after_upload` is set to `true`. |
+| Feature                          | Details                                                                                                                                                                                                                                                             |
+| :------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Persistent SQLite queue          | Stores submissions in `data/history.sqlite3` (`jobs` table), resumes interrupted downloads/conversions on restart, and flags interrupted uploads as `check_required` instead of double-posting.                                                                     |
+| Shorts eligibility checks        | Validates TikTok video links (`normalize_url`, `resolve_url`) and rejects landscape clips or videos over 3 minutes before download (`short_filter`) and again after FFmpeg conversion.                                                                              |
+| Metadata and credit preservation | Carries the available title (<= 100 chars), caption, creator name and `@handle`, TikTok profile URL, original video URL, up to 15 caption hashtags, and `#Shorts` within YouTube's byte limits without fabricating missing fields.                                  |
+| Bundled MP4 conversion           | Downloads with `yt-dlp` and encodes H.264 (`yuv420p`, even dimensions, `setsar=1`) + AAC with `+faststart` using `imageio-ffmpeg` (no separate system FFmpeg install required).                                                                                     |
+| Resumable YouTube uploads        | Uploads in 8 MB chunks via YouTube Data API v3 (`youtube.upload` scope only), applies `visibility` and `made_for_kids` from `data/settings.json`, and records the actual privacy status returned by YouTube.                                                        |
+| Cross-platform and VPS ready     | Runs on Windows, macOS, and Linux (`msvcrt` / `fcntl` worker lock on `data/worker.lock`), supports `HOST`, `PORT`, and `DATA_DIR` overrides, SSH-tunneled headless OAuth (`--no-browser --oauth-port`), optional `data/cookies.txt`, and optional outbound `proxy`. |
+| Private web security             | Loopback-only default binding (`127.0.0.1`), fragment-key login (`/api/session`), strict `Host`, `Origin`, and `X-Requested-With` checks (`protect`), `no-store` caching, and a strict Content Security Policy.                                                     |
+| Optional disk cleanup            | Retains downloaded and converted MP4 files in `data/videos/<id>/` by default, or deletes each job folder after a confirmed upload when `delete_after_upload` is set to `true`.                                                                                      |
 
 ## Installation
 
@@ -122,6 +126,7 @@ If an upload is interrupted mid-transfer, the worker marks it **Check YouTube St
 ### 2. Request Protection & Session Auth (`protect`, `headers`, `login`)
 
 Every request passes through `protect()`:
+
 - Validates `request.host` against `127.0.0.1:<port>`, `localhost:<port>`, `localhost`, and the configured `allowed_origin` hostname.
 - Requires `X-Requested-With: shorts-app` and a same-host or explicitly configured `Origin` on all `POST` requests (arbitrary `X-Forwarded-Host` headers are never trusted).
 - Protects `/api/jobs` behind an `HttpOnly`, `SameSite=Strict` Flask session cookie created by `POST /api/session` using constant-time SHA-256 comparison (`hmac.compare_digest`).
@@ -176,13 +181,13 @@ Example `data/settings.json` (generated automatically on first run):
 
 ```json
 {
-  "access_key": "<generated-on-first-run>",
-  "session_secret": "<generated-on-first-run>",
-  "visibility": "public",
-  "made_for_kids": false,
-  "allowed_origin": "",
-  "delete_after_upload": false,
-  "proxy": ""
+	"access_key": "<generated-on-first-run>",
+	"session_secret": "<generated-on-first-run>",
+	"visibility": "public",
+	"made_for_kids": false,
+	"allowed_origin": "",
+	"delete_after_upload": false,
+	"proxy": ""
 }
 ```
 
@@ -212,18 +217,18 @@ python app.py retry --id 1
 
 Edit `data/settings.json` only while `app.py` is stopped, then restart the server.
 
-| Option | Env Variable | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `access_key` | None | Random 32-byte URL-safe token | Secret fragment required once per browser to create an authenticated session. |
-| `session_secret` | None | Random 64-char hex string | Flask signing key for the `shorts_session` cookie. |
-| `visibility` | None | `"public"` | Requested YouTube privacy status: `"public"`, `"unlisted"`, or `"private"`. |
-| `made_for_kids` | None | `false` | Sets `selfDeclaredMadeForKids` on uploaded videos (`true` or `false`). |
-| `allowed_origin` | None | `""` | Optional HTTPS reverse-proxy origin (for example `"https://host.tail12345.ts.net"` or `"https://shorts.example.com"`). Legacy `tailscale_origin` is also accepted. |
-| `delete_after_upload` | None | `false` | When `true`, deletes `data/videos/<job-id>/` after YouTube confirms the upload. |
-| `proxy` | None | `""` | Optional outbound proxy URL (`http://`, `https://`, `socks5://`, or `socks5h://`) for TikTok link resolution and `yt-dlp` downloads on VPS hosts. |
-| `--host` (CLI flag) | `HOST` | `127.0.0.1` | Bind address (`0.0.0.0` only behind an isolated container/reverse proxy). |
-| `--port` (CLI flag) | `PORT` | `8765` | Server port (must be `1` to `65535`). |
-| Data directory | `DATA_DIR` | `./data` | Override location for SQLite, settings, OAuth tokens, cookies, and videos. |
+| Option                | Env Variable | Default                       | Description                                                                                                                                                        |
+| :-------------------- | :----------- | :---------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `access_key`          | None         | Random 32-byte URL-safe token | Secret fragment required once per browser to create an authenticated session.                                                                                      |
+| `session_secret`      | None         | Random 64-char hex string     | Flask signing key for the `shorts_session` cookie.                                                                                                                 |
+| `visibility`          | None         | `"public"`                    | Requested YouTube privacy status: `"public"`, `"unlisted"`, or `"private"`.                                                                                        |
+| `made_for_kids`       | None         | `false`                       | Sets `selfDeclaredMadeForKids` on uploaded videos (`true` or `false`).                                                                                             |
+| `allowed_origin`      | None         | `""`                          | Optional HTTPS reverse-proxy origin (for example `"https://host.tail12345.ts.net"` or `"https://shorts.example.com"`). Legacy `tailscale_origin` is also accepted. |
+| `delete_after_upload` | None         | `false`                       | When `true`, deletes `data/videos/<job-id>/` after YouTube confirms the upload.                                                                                    |
+| `proxy`               | None         | `""`                          | Optional outbound proxy URL (`http://`, `https://`, `socks5://`, or `socks5h://`) for TikTok link resolution and `yt-dlp` downloads on VPS hosts.                  |
+| `--host` (CLI flag)   | `HOST`       | `127.0.0.1`                   | Bind address (`0.0.0.0` only behind an isolated container/reverse proxy).                                                                                          |
+| `--port` (CLI flag)   | `PORT`       | `8765`                        | Server port (must be `1` to `65535`).                                                                                                                              |
+| Data directory        | `DATA_DIR`   | `./data`                      | Override location for SQLite, settings, OAuth tokens, cookies, and videos.                                                                                         |
 
 ## Rights and Limitations
 
